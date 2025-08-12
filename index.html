@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Privacy Policy — Anonymous Chat</title>
+
+  <style>
+    :root{
+      --bg:#0f1720;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#14b8a6;
+      --text:#e6eef6;
+      --danger:#ff6b6b;
+      --maxw:900px;
+      font-family: Inter, Roboto, Arial, sans-serif;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      background: linear-gradient(180deg, #05060a 0%, var(--bg) 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .container{
+      max-width:var(--maxw);
+      margin:32px auto;
+      padding:28px;
+    }
+
+    header{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      margin-bottom:20px;
+    }
+
+    .logo {
+      width:64px;
+      height:64px;
+      border-radius:12px;
+      background:linear-gradient(135deg, rgba(20,184,166,0.14) 0%, rgba(20,184,166,0.06) 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 6px 18px rgba(2,6,23,0.6);
+      font-weight:700;
+      color:var(--accent);
+      font-size:20px;
+    }
+
+    h1{
+      margin:0;
+      font-size:20px;
+      letter-spacing:0.2px;
+    }
+
+    p.lead{
+      margin:8px 0 18px 0;
+      color:var(--muted);
+    }
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+      padding:20px;
+      border-radius:12px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+      margin-bottom:18px;
+    }
+
+    h2{
+      color:var(--text);
+      margin:0 0 12px 0;
+      font-size:16px;
+    }
+
+    ul { margin:8px 0 16px 20px; color:var(--muted); }
+    li { margin:6px 0; line-height:1.4; }
+
+    .muted { color:var(--muted); font-size:14px; line-height:1.5; }
+
+    .code {
+      display:inline-block;
+      background:rgba(255,255,255,0.02);
+      padding:6px 10px;
+      border-radius:8px;
+      color:var(--text);
+      font-family:monospace;
+      font-size:13px;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .footer {
+      margin-top:22px;
+      font-size:13px;
+      color:var(--muted);
+      text-align:center;
+    }
+
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+
+    .inline-grid {
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .btn {
+      display:inline-block;
+      background:var(--accent);
+      color:#02121a;
+      padding:8px 12px;
+      border-radius:8px;
+      font-weight:600;
+      text-decoration:none;
+    }
+
+    .warn {
+      color:var(--danger);
+      font-weight:600;
+    }
+
+    @media (max-width:640px){
+      .container{ padding:18px; margin:14px;}
+      .logo { width:52px; height:52px; font-size:18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">AC</div>
+      <div>
+        <h1>Privacy Policy — Anonymous Chat</h1>
+        <p class="lead">Last updated: <strong>August 12, 2025</strong></p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Introduction</h2>
+      <p class="muted">
+        This Privacy Policy explains how <strong>Anonymous Chat</strong> (the “App”, “we”, “us”) collects,
+        uses, shares, and protects information when you use the App. The App is an anonymous group chat platform
+        that uses Firebase services for authentication, real-time data, and optional storage/notifications.
+      </p>
+
+      <p class="muted"><strong>Contact:</strong> <a href="mailto:ikalinta2@gmail.com">ikalinta2@gmail.com</a></p>
+    </section>
+
+    <section class="card">
+      <h2>Data we collect</h2>
+      <ul>
+        <li><strong>Anonymous User Identifier</strong> — When you first open the App we sign you in anonymously via Firebase Authentication and/or create a stable local device identifier (UUID). This identifier (Firebase UID or local UUID) is used to identify you in groups and to persist your anonymous membership.</li>
+
+        <li><strong>Groups & Memberships</strong> — When you create or join a group the App stores a group document (title, description, adminId, invite code) and a member record at <code>groups/{groupId}/members/{uid}</code> (joinedAt, role, color). This is necessary for permissions and chat functionality.</li>
+
+        <li><strong>Messages</strong> — Messages you send are stored in Firestore under <code>groups/{groupId}/messages/</code>. Messages contain: senderId (anonymous uid), text, and timestamp. Messages do <strong>not</strong> include your real name, email, or phone unless you explicitly add that to message text.</li>
+
+        <li><strong>Join requests</strong> — If you request to join a private group we store a join request under <code>groups/{groupId}/joinRequests/{uid}</code> so the group admin can approve or reject it.</li>
+
+        <li><strong>Optional data</strong> — If you choose to set an in-app display name (e.g., "Member 7") or upload images (if implemented), these values or image files will be stored in Firestore and/or Cloud Storage.</li>
+
+        <li><strong>Device & diagnostic data</strong> — The App does not collect personal device identifiers beyond the anonymous UID/UUID. Firebase/Google may collect diagnostic or analytics information if you enable those services; consult Firebase settings in your Firebase console.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>How we use your data</h2>
+      <ul>
+        <li>Provide core chat features: create groups, post and retrieve messages, manage memberships, and process join requests.</li>
+        <li>Enforce access control: Firestore rules ensure only group members can read/write messages and only admins can manage join requests.</li>
+        <li>Support features you enable (e.g., image uploads, push notifications) using Firebase services.</li>
+        <li>Respond to legitimate requests from users (for example, data deletion or support inquiries).</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Third-party services</h2>
+      <p class="muted">
+        The App uses Firebase (Authentication, Cloud Firestore, optional Cloud Storage and Cloud Messaging). These services are provided by Google and operate under Google’s privacy policies. We may also use other third-party SDKs only if you enable optional features — for example analytics, crash reporting, or image services. If an optional third-party service is enabled we will disclose it in-app or in documentation.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Security</h2>
+      <p class="muted">
+        We take reasonable technical measures to protect the data stored by the App. This includes:
+      </p>
+      <ul>
+        <li>Firestore security rules that restrict reading/writing messages to group members and restrict join-request management to group admins.</li>
+        <li>Data transmission over HTTPS / TLS (handled by Firebase).</li>
+        <li>Minimal data storage — we store only what is necessary for the chat functions.</li>
+      </ul>
+
+      <p class="muted"><strong>Note:</strong> While we strive to protect your data, no system is 100% secure. Avoid sharing sensitive personal information in chat messages.</p>
+    </section>
+
+    <section class="card">
+      <h2>Data retention & deletion</h2>
+      <ul>
+        <li><strong>Messages and membership records</strong> are retained until deleted by an admin or via an account/app deletion process.</li>
+
+        <li><strong>Account deletion requests</strong>: Because the App uses anonymous authentication, there is no email/password to delete automatically. To request deletion of your membership records or messages, email <a href="mailto:ikalinta2@gmail.com">ikalinta2@gmail.com</a> with:
+          <ul>
+            <li>Subject: <code>Delete my data</code></li>
+            <li>Include your anonymous UID (open the app → Profile or Settings to copy your UID, or include a screenshot showing UID). If you cannot provide a UID, describe the group(s) and approximate times when you acted in the app.</li>
+          </ul>
+        </li>
+
+        <li>We will respond to deletion requests within a reasonable timeframe (typically within 30 days) and will remove personal data we control to the extent possible while preserving integrity of group data where required (for example, messages may remain as anonymized content if attached to group history).</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>User rights (GDPR/CCPA style)</h2>
+      <ul>
+        <li><strong>Access</strong>: You may request a copy of personal data we hold about you (for the App this typically means your UID, membership records, messages you authored).</li>
+        <li><strong>Deletion</strong>: You may request deletion of your membership and personal data as described above.</li>
+        <li><strong>Portability</strong>: On request we can provide your data in a commonly used machine-readable format (JSON or CSV) where feasible.</li>
+        <li><strong>Opt-out</strong>: If we enable analytics/notifications you may opt out via in-app settings or by contacting us.</li>
+      </ul>
+
+      <p class="muted">To exercise any right, contact <a href="mailto:ikalinta2@gmail.com">ikalinta2@gmail.com</a>. We may need to verify your request to prevent unauthorized actions.</p>
+    </section>
+
+    <section class="card">
+      <h2>Children</h2>
+      <p class="muted">The App is not intended for children under 13 years. We do not knowingly collect personal data from children under 13. If you believe a child under 13 has provided information to the App, contact us at <a href="mailto:ikalinta2@gmail.com">ikalinta2@gmail.com</a> and we will take steps to remove such information.</p>
+    </section>
+
+    <section class="card">
+      <h2>International transfers</h2>
+      <p class="muted">Data stored by Firebase may be stored and processed in data centers outside your country. By using the App you consent to such transfers. We take reasonable steps to ensure appropriate safeguards for cross-border data processing via our providers.</p>
+    </section>
+
+    <section class="card">
+      <h2>Changes to this policy</h2>
+      <p class="muted">We may update this Privacy Policy occasionally. When we do we will post the revised date at the top of this page. Continued use of the App after changes indicates acceptance of the revised policy.</p>
+    </section>
+
+    <section class="card">
+      <h2>How to contact us</h2>
+      <p class="muted">
+        For questions, data deletion requests, or other privacy concerns, email: <a href="mailto:ikalinta2@gmail.com">ikalinta2@gmail.com</a>.
+      </p>
+
+      <div style="margin-top:12px">
+        <a class="btn" href="mailto:ikalinta2@gmail.com">Contact Support</a>
+        <span style="margin-left:12px;color:var(--muted)">We typically respond within 3–7 business days.</span>
+      </div>
+    </section>
+
+    <div class="footer">
+      <div>Anonymous Chat — Privacy Policy</div>
+      <div style="margin-top:8px">Effective date: <strong>August 12, 2025</strong></div>
+    </div>
+  </div>
+</body>
+</html>
